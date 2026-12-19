@@ -1,0 +1,315 @@
+[
+  {
+    "id": "EXT-001",
+    "sprint": "E01",
+    "title": "Java engineering and concurrency",
+    "depends_on": [
+      "FDE-001",
+      "FDE-002"
+    ],
+    "skills": "Java Core, OOP, collections, exceptions, threads, concurrency, thread safety",
+    "implementation": "Implement a typed Java transaction enrichment component; compare sequential vs bounded executor execution, include cancellation/timeouts and deterministic exception handling.",
+    "acceptance": "Source, JUnit tests for concurrent races and error paths, benchmark with machine/setup, architecture decision record (ADR).",
+    "status_at_creation": "backlog",
+    "priority": "P1"
+  },
+  {
+    "id": "EXT-002",
+    "sprint": "E01",
+    "title": "Spring enterprise backend and integration",
+    "depends_on": [
+      "EXT-001",
+      "FDE-004",
+      "FDE-006"
+    ],
+    "skills": "J2EE concepts, Spring Core/Boot/Batch, REST APIs, microservices, SQL, PostgreSQL, GraphQL",
+    "implementation": "Build a Spring Boot service for synthetic document intake/read API; Spring DI and validation, batch job, GraphQL read endpoint, database migrations and OpenAPI contracts; integrate with Python FastAPI via HTTP.",
+    "acceptance": "Java service, contract/integration tests, batch restart/idempotency test, GraphQL queries and cross-service demo.",
+    "status_at_creation": "backlog",
+    "priority": "P1"
+  },
+  {
+    "id": "EXT-003",
+    "sprint": "E01",
+    "title": "End-to-end AI full stack",
+    "depends_on": [
+      "FDE-008",
+      "EXT-002",
+      "FDE-013"
+    ],
+    "skills": "React 16+ compatibility concepts, React/Angular, JavaScript, TypeScript, HTML/CSS, Next.js, UI widgets, REST, GraphQL",
+    "implementation": "Extend React workbench with agent run streaming/state, error and human review views. Build a small Next.js route and Angular read-only comparison widget; design accessible UI and integrate REST and GraphQL.",
+    "acceptance": "React production build, browser demo, Angular/Next.js comparison, Playwright tests, responsive and accessibility checks.",
+    "status_at_creation": "backlog",
+    "priority": "P1"
+  },
+  {
+    "id": "EXT-004",
+    "sprint": "E02",
+    "title": "Advanced context and prompt engineering",
+    "depends_on": [
+      "FDE-011",
+      "FDE-012",
+      "FDE-013"
+    ],
+    "skills": "Prompt templates, advanced prompt design, context engineering, context windows, dynamic context, token budgets, structured JSON",
+    "implementation": "Build configurable system/user templates, retrieval/context ranking and truncation, JSON-schema validated output using model adapters; compare long-context vs selective retrieval on golden inputs.",
+    "acceptance": "Prompt registry/version, fixtures, unit tests for malformed output and injection, measured quality/token/latency comparison.",
+    "status_at_creation": "backlog",
+    "priority": "P1"
+  },
+  {
+    "id": "EXT-005",
+    "sprint": "E02",
+    "title": "Persistent and retrieval-backed agent memory",
+    "depends_on": [
+      "EXT-004",
+      "FDE-004"
+    ],
+    "skills": "Short-term, long-term, conversational, persistent and retrieval memory; retention and isolation",
+    "implementation": "Implement bounded session context, persisted summaries, opt-in retrieval memory and deletion; test cross-user isolation, stale memory, context budgeting and restart recovery.",
+    "acceptance": "Memory schema, repository code, retention and deletion tests, context trace and privacy ADR.",
+    "status_at_creation": "backlog",
+    "priority": "P1"
+  },
+  {
+    "id": "EXT-006",
+    "sprint": "E02",
+    "title": "Agent harness and multi-agent orchestration",
+    "depends_on": [
+      "EXT-004",
+      "EXT-005",
+      "FDE-015"
+    ],
+    "skills": "LangChain, LangGraph, reasoning/planning, tool calling, autonomous/semi-autonomous execution, agent harness, state, lifecycle, retries, observability, guardrails",
+    "implementation": "Build a bounded planner/retriever/verifier workflow with typed tools, checkpoints, deadlines, max steps, retries, cancellation, failure recovery and approval for write actions; capture traces, never expose hidden chain-of-thought.",
+    "acceptance": "Runnable LangGraph harness, state diagram, fault-injection tests, trace replay, success/abstain and human approval evidence.",
+    "status_at_creation": "backlog",
+    "priority": "P1"
+  },
+  {
+    "id": "EXT-007",
+    "sprint": "E02",
+    "title": "Secure MCP tool integration",
+    "depends_on": [
+      "EXT-006",
+      "FDE-019"
+    ],
+    "skills": "MCP Model Context Protocol, secure enterprise tool calling, API/database/knowledge connectors, authentication, authorization and audit",
+    "implementation": "Implement a local MCP server/client exposing allowlisted read-only synthetic ledger and document tools; schema validation, least privilege, timeouts, deny unknown tools and log redacted audit events. Add separate approved action simulation.",
+    "acceptance": "MCP configuration/source, integration tests, permission-denial demonstration, threat model and approval trace.",
+    "status_at_creation": "backlog",
+    "priority": "P1"
+  },
+  {
+    "id": "EXT-008",
+    "sprint": "E03",
+    "title": "Data engineering and data quality pipelines",
+    "depends_on": [
+      "FDE-003",
+      "FDE-004",
+      "FDE-005"
+    ],
+    "skills": "Python, SQL, ETL/ELT, Pandas, Polars, PySpark, profiling, cleansing, standardization, data quality, API/DB integration",
+    "implementation": "Ingest dirty synthetic CSV/JSON records through profiling, canonical mapping, duplicate handling, schema and rule checks, quarantine and idempotent database loads. Implement comparable Pandas/Polars transforms and PySpark batch on synthetic input.",
+    "acceptance": "ETL implementation, SQL reconciliation, quality reports, reproducible comparison, invalid input and retry tests.",
+    "status_at_creation": "backlog",
+    "priority": "P1"
+  },
+  {
+    "id": "EXT-009",
+    "sprint": "E03",
+    "title": "LLM-assisted data cleansing and human review",
+    "depends_on": [
+      "EXT-008",
+      "EXT-004",
+      "EXT-005"
+    ],
+    "skills": "Claude API or other LLM, classification/correction structured JSON, error handling, human review, audit trails, accuracy",
+    "implementation": "Use validated structured candidate corrections for ambiguous rows; require reviewer approval for changes, preserve source and versioned before/after audit, compare against deterministic baseline and labeled data.",
+    "acceptance": "Correction service, human queue integration tests, per-class precision/recall and accuracy, measured abstentions and audit examples.",
+    "status_at_creation": "backlog",
+    "priority": "P1"
+  },
+  {
+    "id": "EXT-010",
+    "sprint": "E03",
+    "title": "Provider, embedding and retrieval evaluation",
+    "depends_on": [
+      "FDE-012",
+      "FDE-017",
+      "EXT-004"
+    ],
+    "skills": "OpenAI, Anthropic Claude, Gemini, Azure OpenAI, LangChain, embeddings, pgvector, FAISS, Chroma, Pinecone, Weaviate, commercial/open models",
+    "implementation": "Create provider-neutral Python adapters and embedding retrieval harness; run available local providers and FAISS/Chroma/pgvector; evaluate hosted alternatives in approved sandbox or label design-only; measure recall@k, answer quality, token cost and latency.",
+    "acceptance": "Adapter contract tests, retrieval benchmark, reproducible config/model version manifest, provider/vector store selection ADR.",
+    "status_at_creation": "backlog",
+    "priority": "P2"
+  },
+  {
+    "id": "EXT-011",
+    "sprint": "E03",
+    "title": "Java-based LLM integration",
+    "depends_on": [
+      "EXT-002",
+      "EXT-010"
+    ],
+    "skills": "Spring AI, LangChain4j, Java/Python interoperability, reusable LLM components",
+    "implementation": "Integrate the Java Spring backend with one Java-native LLM framework and compare the other through a small adapter spike; enforce JSON output, timeout, retries and shared contracts.",
+    "acceptance": "Java source and integration tests, framework comparison, parity checks against Python adapter.",
+    "status_at_creation": "backlog",
+    "priority": "P2"
+  },
+  {
+    "id": "EXT-012",
+    "sprint": "E04",
+    "title": "Google ADK and Vertex AI agent architecture",
+    "depends_on": [
+      "EXT-006",
+      "EXT-007",
+      "EXT-010"
+    ],
+    "skills": "Google Agent Development Kit (mandatory in one ad), GCP Vertex AI, Gemini, multi-agent architecture, MCP, Python/Java integration, RAG",
+    "implementation": "Implement the same bounded investigation as a Google ADK agent using available local/approved model; integrate MCP and retrieval, compare orchestration with LangGraph, plan Vertex deployment and Java service integration.",
+    "acceptance": "Runnable ADK workflow and test traces or explicit blocked runtime; architecture comparison; model and tools config without secrets.",
+    "status_at_creation": "backlog",
+    "priority": "P2"
+  },
+  {
+    "id": "EXT-013",
+    "sprint": "E04",
+    "title": "GCP data and deployment platform",
+    "depends_on": [
+      "EXT-012",
+      "FDE-022",
+      "FDE-023"
+    ],
+    "skills": "Vertex AI, BigQuery, Cloud Run, GKE, Cloud Functions, Cloud Storage, CI/CD, scalable deployment",
+    "implementation": "Create deployment manifests/reference infrastructure and a synthetic batch export for BigQuery; package Cloud Run service, GKE manifests, Cloud Storage document ingestion and Cloud Functions event handler. Execute locally first and deploy only to approved sandbox.",
+    "acceptance": "Container and manifests, smoke/rollback tests, cost budget and IAM checklist, actual sandbox results or labeled dry run.",
+    "status_at_creation": "backlog",
+    "priority": "P2"
+  },
+  {
+    "id": "EXT-014",
+    "sprint": "E04",
+    "title": "Azure enterprise AI and identity",
+    "depends_on": [
+      "EXT-007",
+      "EXT-010",
+      "FDE-022"
+    ],
+    "skills": "Azure, Azure OpenAI, Azure AI Foundry, AKS, OpenShift, OAuth 2.0, Entra ID, AuthN/AuthZ, regulated PII",
+    "implementation": "Build standard OIDC/OAuth2 role-based access with local test identity; prepare Azure/AKS/OpenShift manifests and Azure model configuration; isolate tenant data and compare Entra deployment architecture.",
+    "acceptance": "Authorization tests, mock identity demonstration, manifest validation, secrets/redaction checks, sandbox or dry-run evidence.",
+    "status_at_creation": "backlog",
+    "priority": "P2"
+  },
+  {
+    "id": "EXT-015",
+    "sprint": "E04",
+    "title": "Multi-cloud solution architecture and platform choice",
+    "depends_on": [
+      "EXT-013",
+      "EXT-014",
+      "FDE-027"
+    ],
+    "skills": "AWS/Azure/GCP, reference architectures, build vs buy, data/train/inference integration, architecture sizing, governance",
+    "implementation": "Design AWS equivalent (compute, storage, data, model, identity), compare three clouds using requirements and cost assumptions; implement a minimal portable container deployment, document least privilege and data boundaries.",
+    "acceptance": "Architecture diagrams, decision matrix, estimate assumptions, portable smoke test and design review.",
+    "status_at_creation": "backlog",
+    "priority": "P2"
+  },
+  {
+    "id": "EXT-016",
+    "sprint": "E05",
+    "title": "MLOps/LLMOps and operational telemetry",
+    "depends_on": [
+      "FDE-023",
+      "FDE-024",
+      "EXT-010"
+    ],
+    "skills": "GitHub Actions, Git, Docker, Artifactory, CI/CD for models, versioning, drift detection, token-cost tracking, Splunk, Azure KQL, Grafana, Dynatrace",
+    "implementation": "Extend CI to test both languages, contracts and model/eval changes; build Docker artifacts, exercise registry promotion (Artifactory local/demo or dry-run), add model/config versions, latency/error/token dashboards and drift alerts. Write sample Splunk/KQL queries and instrument Grafana/Dynatrace-compatible metrics.",
+    "acceptance": "CI logs and version manifest, metrics/dashboard, queries, alert replay, rollback exercise; clearly label tool-specific dry runs.",
+    "status_at_creation": "backlog",
+    "priority": "P2"
+  },
+  {
+    "id": "EXT-017",
+    "sprint": "E05",
+    "title": "ML, computer vision and model selection",
+    "depends_on": [
+      "FDE-018",
+      "FDE-028",
+      "EXT-010"
+    ],
+    "skills": "AI/ML, computer vision, data science experimentation, model training/inference, open-source, fine-tuned and commercial models",
+    "implementation": "Create synthetic scanned invoice images; evaluate OCR/vision extraction, train a lightweight classification baseline, compare with LLM or available open model and explore a small fine-tuning experiment if resources permit; separate validation/test splits.",
+    "acceptance": "Dataset provenance, metrics and confusion matrix, code, inference benchmark and model card; record resource constraints or unexecuted experiments.",
+    "status_at_creation": "backlog",
+    "priority": "P2"
+  },
+  {
+    "id": "EXT-018",
+    "sprint": "E05",
+    "title": "AI-assisted SDLC and developer collaboration",
+    "depends_on": [
+      "FDE-023",
+      "EXT-016"
+    ],
+    "skills": "AIDLC AI delivery POD, VS Code, GitHub Copilot, Cursor, Claude Code, Devin, Windsurf, Antigravity, Microsoft 365 Copilot, Git/GitHub, debugging, open source, Agile/Scrum",
+    "implementation": "Maintain real branch/PR/review/test cycles; use approved available assistants for code, documentation, analysis and decision support; record actual usage and compare selected tools/workflows. Prepare a small public contribution only where appropriate; paid/unavailable tools receive evaluation plans.",
+    "acceptance": "AI-tool usage evidence and human review checklist, issue/PR links, debugging log, sprint notes, contribution or labeled proposal. Never invent usage percentage.",
+    "status_at_creation": "backlog",
+    "priority": "P2"
+  },
+  {
+    "id": "EXT-019",
+    "sprint": "E06",
+    "title": "Synthetic healthcare and regulated workflow",
+    "depends_on": [
+      "EXT-006",
+      "EXT-009",
+      "EXT-014"
+    ],
+    "skills": "Utilization management, prior authorization, care management, insurance, PII, human review, compliance",
+    "implementation": "Adapt shared workflow to fictional prior-authorization document completeness and routing; no clinical determinations; enforce reviewer authority, de-identification, role scopes and audit; compare insurance and financial service needs.",
+    "acceptance": "Fictional dataset, requirements/ADR, synthetic UAT and security tests, audit demo, compliance limitations.",
+    "status_at_creation": "backlog",
+    "priority": "P2"
+  },
+  {
+    "id": "EXT-020",
+    "sprint": "E06",
+    "title": "Capital formation and document automation",
+    "depends_on": [
+      "EXT-006",
+      "EXT-009",
+      "EXT-015",
+      "FDE-027"
+    ],
+    "skills": "Capital formation, capital markets, private equity, investment banking document processing, workflow automation, migration to shared AI platform",
+    "implementation": "Process fictional fundraise document metadata and completeness, extract with citations, route for human review; migrate two isolated demo workflows to shared adapters/tools with compatibility tests.",
+    "acceptance": "Synthetic document set, migration plan/rollback, quality and regression report, stakeholder acceptance demo; no financial advice or real data.",
+    "status_at_creation": "backlog",
+    "priority": "P2"
+  },
+  {
+    "id": "EXT-021",
+    "sprint": "E06",
+    "title": "FDE delivery, leadership and production readiness",
+    "depends_on": [
+      "EXT-015",
+      "EXT-016",
+      "EXT-019",
+      "EXT-020",
+      "FDE-030"
+    ],
+    "skills": "Client discovery, prioritization, sizing, roadmap, proposals/RFP, pre-sales, architecture, lead a four-person distributed POD, weekly assignments/coaching, reviews, risks/dependencies/tradeoffs, production support",
+    "implementation": "Simulate stakeholder workshop and four-person team across time zones; produce business outcomes, acceptance criteria, estimates, RFP response, demo, weekly plan, code/design review, status/risk report, runbook, incident/postmortem and handover. Score candidate's actual technical execution and responsible delivery.",
+    "acceptance": "Discovery minutes, scope/effort/roadmap, review records, quality gates, status report, customer demo, incident evidence and interview assessment. Clearly mark people/client as simulated.",
+    "status_at_creation": "backlog",
+    "priority": "P2"
+  }
+]
