@@ -10,7 +10,8 @@
 | [Requirements](docs/product/requirements.md) | Scope, user stories, release acceptance |
 | [Technical design](docs/engineering/design.md) | Interfaces, system boundaries and architecture |
 | [Ways of working](docs/engineering/ways-of-working.md) | Roles, responsibilities, branches, code review |
-| [Sprint board](project/BOARD.md) | Source-controlled backlog and current assignment |
+| [Live engineering tracker](project/LIVE_TRACKER.md) | Direct issue links and live status filters |
+| [Sprint board](project/BOARD.md) | Original scope and sprint baseline |
 | [Machine-readable backlog](project/backlog.json) | Seed for real GitHub Issues |
 | [QA and evaluation plan](docs/quality/test-plan.md) | Evidence and release gates |
 | [Privacy and security design](docs/quality/security.md) | Trust boundaries, threats and checks |
@@ -19,14 +20,14 @@
 | [Training references](docs/training/original-playbook.md) | Earlier 30-day plan; this repository supersedes its ticket numbering |
 
 ## Current sprint: S01 — establish the engineering foundation
-Your first assigned ticket is **FDE-001**. Read the kickoff and requirements, ask clarifying questions, then open a feature branch and implement the health-check endpoint with tests.
+Your first assigned ticket is [**FDE-001**](https://github.com/CodeCrusher786/finguard-ai/issues/1). Read the kickoff and requirements, ask clarifying questions, then open a feature branch and implement the health-check endpoint with tests.
 
 No application implementation is supplied yet. Your coding is the work being assessed. The baseline contains starter directories, requirements and controls; it is NOT a released application.
 
 ## Tracking
-Before GitHub import, the backlog JSON is the source of truth. Once imported, GitHub Issues and PRs become the live operational source of truth: use status labels, link the ticket in every pull request, record decisions and attach test evidence. The JSON is the original scope baseline, not a second editable status board.
+The initial 30 tickets are now on GitHub. GitHub Issues and PRs are the live operational source of truth: use status labels, link the ticket in every pull request, record decisions and attach test evidence. The JSON is the original scope baseline, not a second editable status board.
 
-GitHub Actions includes repository validation and a read-only issue status report. Workflows will execute only after the repository is published to a GitHub repository with Actions enabled.
+GitHub Actions includes repository validation and a read-only issue status report. The initial repository validation workflow passed. Application testing is not yet implemented; passing the baseline alone is not release readiness.
 
 ## Quick local check
 ```sh
