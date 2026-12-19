@@ -1,0 +1,5 @@
+# Initial development dependencies; lock exact versions as part of FDE-002.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+pytest>=8,<10
+httpx>=0.27,<1

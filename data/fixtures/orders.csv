@@ -1,0 +1,5 @@
+invoice_id,invoice_date,currency,expected_amount_minor
+A1,2026-12-17,GBP,10000
+A2,2026-12-17,GBP,20000
+A3,2026-12-17,GBP,7500
+A4,2026-12-17,GBP,5000

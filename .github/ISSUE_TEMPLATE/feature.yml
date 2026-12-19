@@ -1,0 +1,27 @@
+name: Engineering story
+description: A scoped business or engineering capability
+title: "[FDE] "
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: Business goal
+      description: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and deliverable
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and expected evidence
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies, risks and unanswered questions

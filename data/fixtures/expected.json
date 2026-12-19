@@ -1,0 +1,11 @@
+{
+  "currency": "GBP",
+  "delta_definition": "settled_amount_minor minus expected_amount_minor when both single records exist; null otherwise",
+  "expected": [
+    {"invoice_id":"A1","category":"MATCH","delta_minor":0},
+    {"invoice_id":"A2","category":"AMOUNT_MISMATCH","delta_minor":-500},
+    {"invoice_id":"A3","category":"MISSING_SETTLEMENT","delta_minor":null},
+    {"invoice_id":"A4","category":"DUPLICATE_SETTLEMENT","delta_minor":null},
+    {"invoice_id":"A5","category":"UNEXPECTED_SETTLEMENT","delta_minor":null}
+  ]
+}

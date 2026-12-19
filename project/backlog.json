@@ -1,0 +1,484 @@
+[
+  {
+    "id": "FDE-001",
+    "sprint": "S01",
+    "title": "Backend liveness endpoint",
+    "priority": "P0",
+    "status": "ready",
+    "owner": "learner",
+    "estimate_hours": 3,
+    "depends_on": [],
+    "business_goal": "Establish the FastAPI service and prove the API can respond.",
+    "deliverable": "app/main.py; automated API test; developer setup in README.",
+    "acceptance": "GET /health returns 200 and exact JSON {status: healthy, service: finguard-ai, version: 1.0.0}; tests pass; /docs accessible; liveness/readiness distinction documented.",
+    "interview_drill": "Explain FastAPI request routing and HTTP status."
+  },
+  {
+    "id": "FDE-002",
+    "sprint": "S01",
+    "title": "Development dependency and API conventions",
+    "priority": "P1",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 3,
+    "depends_on": [
+      "FDE-001"
+    ],
+    "business_goal": "Make development reproducible and enforce request conventions.",
+    "deliverable": "Locked development dependencies, package layout, formatting and request model example.",
+    "acceptance": "Fresh virtual environment installs the locked set; formatter/linter chosen and documented; errors are typed.",
+    "interview_drill": "Explain virtual environments, dependency locking and type validation."
+  },
+  {
+    "id": "FDE-003",
+    "sprint": "S01",
+    "title": "Synthetic ledger ingestion and schema validation",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-002"
+    ],
+    "business_goal": "Accept fixture uploads safely and normalize records.",
+    "deliverable": "Validated CSV import for orders/settlements and rejection tests.",
+    "acceptance": "Valid fixture accepted; malformed amounts, duplicate IDs, unsupported currency and oversize input rejected with reason; no real data.",
+    "interview_drill": "Discuss upload validation and malformed data."
+  },
+  {
+    "id": "FDE-004",
+    "sprint": "S01",
+    "title": "PostgreSQL data model and migrations",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-003"
+    ],
+    "business_goal": "Persist normalized source rows and runs.",
+    "deliverable": "SQL migrations, compose database config and integration tests.",
+    "acceptance": "Fresh database migration succeeds; constraints prevent invalid rows; transactions, rollback and uniqueness tested.",
+    "interview_drill": "Explain indexing, constraints, transactions and migrations."
+  },
+  {
+    "id": "FDE-005",
+    "sprint": "S01",
+    "title": "Reconciliation engine and deterministic tests",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 6,
+    "depends_on": [
+      "FDE-003",
+      "FDE-004"
+    ],
+    "business_goal": "Classify known settlement discrepancies without AI.",
+    "deliverable": "Pure reconciliation logic and regression test suite.",
+    "acceptance": "All five expected fixture categories and signed delta values match exactly; duplicate/missing cases follow contract.",
+    "interview_drill": "Explain joins, idempotency, integer money arithmetic and edge cases."
+  },
+  {
+    "id": "FDE-006",
+    "sprint": "S02",
+    "title": "Runs API and idempotency",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-005"
+    ],
+    "business_goal": "Expose reconciliation execution through stable endpoints.",
+    "deliverable": "POST /runs and GET /runs/{id} with API and database tests.",
+    "acceptance": "Create run and return ID; repeated idempotency key avoids duplicate run; failure status explicit.",
+    "interview_drill": "Explain retries and idempotency."
+  },
+  {
+    "id": "FDE-007",
+    "sprint": "S02",
+    "title": "Exception listing and detail contracts",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 4,
+    "depends_on": [
+      "FDE-006"
+    ],
+    "business_goal": "Provide an analyst-accessible exception queue.",
+    "deliverable": "List/detail endpoints with filters and pagination.",
+    "acceptance": "Correct categories and evidence returned; nonexistent ID 404; deterministic ordering and pagination.",
+    "interview_drill": "Explain REST contract and indexing."
+  },
+  {
+    "id": "FDE-008",
+    "sprint": "S02",
+    "title": "React/TypeScript analyst workbench",
+    "priority": "P1",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 6,
+    "depends_on": [
+      "FDE-007"
+    ],
+    "business_goal": "Make the deterministic MVP usable by analysts.",
+    "deliverable": "Minimal client UI for runs, exception filters and detail.",
+    "acceptance": "UI displays source evidence and signed amount; handles loading, success and errors without fake data.",
+    "interview_drill": "Discuss client state, API integration and error handling."
+  },
+  {
+    "id": "FDE-009",
+    "sprint": "S02",
+    "title": "API and Playwright regression harness",
+    "priority": "P1",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-008"
+    ],
+    "business_goal": "Prevent data and UI regressions before release.",
+    "deliverable": "Pytest/API test suite plus Playwright smoke path.",
+    "acceptance": "Happy path, bad file and failed API scenarios covered; test output saved; no real credentials.",
+    "interview_drill": "Explain fixtures, locators and flaky-test diagnosis."
+  },
+  {
+    "id": "FDE-010",
+    "sprint": "S02",
+    "title": "R1 deterministic pilot UAT and demo",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 4,
+    "depends_on": [
+      "FDE-009"
+    ],
+    "business_goal": "Obtain simulated client acceptance for the rules-only milestone.",
+    "deliverable": "Demo recording or notes, UAT test report, release candidate notes.",
+    "acceptance": "Fixture checks pass; simulated PO reviews requirements BR-01/02/03; defects triaged, no unsupported metrics.",
+    "interview_drill": "Walk through business value and a defect."
+  },
+  {
+    "id": "FDE-011",
+    "sprint": "S03",
+    "title": "Policy ingestion and chunking",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 4,
+    "depends_on": [
+      "FDE-010"
+    ],
+    "business_goal": "Make approved fictional policies retrievable by stable IDs.",
+    "deliverable": "Chunking/index manifest and tests.",
+    "acceptance": "All 8 sample policies indexed with ID/version/scope; content provenance preserved.",
+    "interview_drill": "Explain tokens, chunk overlap and metadata."
+  },
+  {
+    "id": "FDE-012",
+    "sprint": "S03",
+    "title": "Lexical and pgvector retrieval baseline",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 6,
+    "depends_on": [
+      "FDE-011"
+    ],
+    "business_goal": "Return evidence documents for investigation queries.",
+    "deliverable": "Top-k retrieval API, baseline comparison and examples.",
+    "acceptance": "Known policy IDs retrieved; filters enforce scope; record latency and retrieval quality on fixed examples.",
+    "interview_drill": "Compare semantic, keyword and hybrid search."
+  },
+  {
+    "id": "FDE-013",
+    "sprint": "S03",
+    "title": "LLM adapter and structured output contract",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-012"
+    ],
+    "business_goal": "Integrate a bounded provider without depending on paid calls.",
+    "deliverable": "Mock adapter, optional provider interface, JSON schema and tests.",
+    "acceptance": "Mock works offline; valid citations checked, malformed response and timeout handled; no API keys committed.",
+    "interview_drill": "Explain structured outputs, context windows and token costs."
+  },
+  {
+    "id": "FDE-014",
+    "sprint": "S03",
+    "title": "Investigation endpoint with abstention",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 6,
+    "depends_on": [
+      "FDE-013"
+    ],
+    "business_goal": "Draft a cited explanation from deterministic evidence.",
+    "deliverable": "POST investigate endpoint and typed result.",
+    "acceptance": "Known exception returns policy citation and correct evidence; unsupported questions abstain; invalid IDs rejected.",
+    "interview_drill": "Diagnose hallucinations versus retrieval failure."
+  },
+  {
+    "id": "FDE-015",
+    "sprint": "S03",
+    "title": "Controlled agent workflow and review gate",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 6,
+    "depends_on": [
+      "FDE-014"
+    ],
+    "business_goal": "Orchestrate retrieval, draft, validation and human review.",
+    "deliverable": "State machine or LangGraph, bounded tool interface and tests.",
+    "acceptance": "All paths terminate; model tools read-only; no arbitrary SQL or money action; explicit review handoff.",
+    "interview_drill": "Explain agent state, tools and retry limits."
+  },
+  {
+    "id": "FDE-016",
+    "sprint": "S04",
+    "title": "Golden evaluation dataset",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-015"
+    ],
+    "business_goal": "Create a reviewed holdout separate from tuning examples.",
+    "deliverable": "Versioned JSONL eval cases and rubric.",
+    "acceptance": "At least 50 reviewed synthetic examples across grounded, unsupported and adversarial cases; split documented.",
+    "interview_drill": "Explain holdout leakage and judging bias."
+  },
+  {
+    "id": "FDE-017",
+    "sprint": "S04",
+    "title": "AI regression evaluator and quality report",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 6,
+    "depends_on": [
+      "FDE-016"
+    ],
+    "business_goal": "Measure retrieval and answer quality reproducibly.",
+    "deliverable": "Deterministic checks, optional model judge, report CSV/JSON.",
+    "acceptance": "Citation validity, factual correctness, abstention and hit@k recorded with sample sizes; release blockers work.",
+    "interview_drill": "Discuss precision/recall, faithfulness and evaluation design."
+  },
+  {
+    "id": "FDE-018",
+    "sprint": "S04",
+    "title": "Model/configuration experiment",
+    "priority": "P1",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-017"
+    ],
+    "business_goal": "Choose retrieval and model settings with evidence.",
+    "deliverable": "Controlled experiment and decision ADR.",
+    "acceptance": "Compare two configurations on same holdout; report latency and cost if applicable; record limitations.",
+    "interview_drill": "Discuss cost-quality-latency tradeoffs."
+  },
+  {
+    "id": "FDE-019",
+    "sprint": "S04",
+    "title": "Security review and adversarial test cases",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-015",
+      "FDE-017"
+    ],
+    "business_goal": "Validate privacy and AI trust boundaries.",
+    "deliverable": "Threat model review, mock PII tests, injection tests.",
+    "acceptance": "At least 10 synthetic adversarial/refusal cases; no unauthorized actions or invalid citation accepted; defects filed.",
+    "interview_drill": "Explain prompt injection, redaction and least privilege."
+  },
+  {
+    "id": "FDE-020",
+    "sprint": "S04",
+    "title": "R2 AI pilot review and client UAT",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 4,
+    "depends_on": [
+      "FDE-018",
+      "FDE-019"
+    ],
+    "business_goal": "Demonstrate cited investigation capability and limitations.",
+    "deliverable": "UAT report, issue triage and R2 release candidate.",
+    "acceptance": "Product acceptance for BR-04; QA compares actual results to targets; all blockers resolved or release blocked.",
+    "interview_drill": "Explain tradeoffs and handling stakeholder objections."
+  },
+  {
+    "id": "FDE-021",
+    "sprint": "S05",
+    "title": "Human review and audit integration",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 6,
+    "depends_on": [
+      "FDE-020"
+    ],
+    "business_goal": "Allow a human to review an exception with traceability.",
+    "deliverable": "Authorization, review endpoint and audit events.",
+    "acceptance": "Unprivileged request denied; correct user action logged; AI cannot write review or move money.",
+    "interview_drill": "Explain authorization, audit logs and transaction boundaries."
+  },
+  {
+    "id": "FDE-022",
+    "sprint": "S05",
+    "title": "Container and local staging",
+    "priority": "P1",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 6,
+    "depends_on": [
+      "FDE-021"
+    ],
+    "business_goal": "Make service reproducible outside the laptop setup.",
+    "deliverable": "Dockerfile, Compose, environment configuration and smoke tests.",
+    "acceptance": "Fresh clone starts local stack; readiness checks dependencies; no secrets baked in; cleanup documented.",
+    "interview_drill": "Explain container networking, health and configuration."
+  },
+  {
+    "id": "FDE-023",
+    "sprint": "S05",
+    "title": "CI application tests and AI evaluation gate",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-022"
+    ],
+    "business_goal": "Require verification before promotion.",
+    "deliverable": "GitHub Actions app tests, lint artifact and offline evaluation.",
+    "acceptance": "Deliberately broken test fails CI; good PR passes; holdout regressions block release.",
+    "interview_drill": "Explain CI/CD, release gates and deterministic tests."
+  },
+  {
+    "id": "FDE-024",
+    "sprint": "S05",
+    "title": "Observability and cost/latency measurement",
+    "priority": "P1",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-023"
+    ],
+    "business_goal": "Track requests through ingestion, retrieval and generation.",
+    "deliverable": "Structured logs, trace IDs and local metrics report.",
+    "acceptance": "Request trace links stages; sensitive content excluded; p50/p95 and failure rate calculated from real lab runs.",
+    "interview_drill": "Explain metrics, logs, traces and token accounting."
+  },
+  {
+    "id": "FDE-025",
+    "sprint": "S05",
+    "title": "R3 staging approval and release rehearsal",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 4,
+    "depends_on": [
+      "FDE-024"
+    ],
+    "business_goal": "Perform staging smoke and rollback rehearsal.",
+    "deliverable": "Release checklist, image/commit version, test and rollback evidence.",
+    "acceptance": "All required gates verified; simulated UAT recorded; prior version restored or absence noted; no paid cloud without consent.",
+    "interview_drill": "Explain release strategy and rollback."
+  },
+  {
+    "id": "FDE-026",
+    "sprint": "S06",
+    "title": "Incident drill and postmortem",
+    "priority": "P1",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-025"
+    ],
+    "business_goal": "Practise diagnosis when an injected dependency fails.",
+    "deliverable": "Incident timeline, root-cause hypothesis and regression test.",
+    "acceptance": "Failure reproduced locally; evidence-based root cause and recovery tested; follow-up issue recorded.",
+    "interview_drill": "Tell a factual debugging story."
+  },
+  {
+    "id": "FDE-027",
+    "sprint": "S06",
+    "title": "Forward deployment client change request",
+    "priority": "P1",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-025"
+    ],
+    "business_goal": "Handle a changed stakeholder requirement without scope creep.",
+    "deliverable": "Discovery note, tradeoff proposal, ADR and scoped PR.",
+    "acceptance": "Clarify changed acceptance criteria; identify risks/dependencies; demo or defer explicitly after review.",
+    "interview_drill": "Describe client discovery and negotiation."
+  },
+  {
+    "id": "FDE-028",
+    "sprint": "S06",
+    "title": "Final benchmark and limitations report",
+    "priority": "P1",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-026",
+      "FDE-027"
+    ],
+    "business_goal": "Compare deterministic and AI-assisted workflow on synthetic cases.",
+    "deliverable": "Benchmark manifest, measurements, charts or report.",
+    "acceptance": "Report sample size, exact quality, latency and cost when available; no claim of real ROI.",
+    "interview_drill": "Explain benchmarking and bottlenecks."
+  },
+  {
+    "id": "FDE-029",
+    "sprint": "S06",
+    "title": "Handover documentation and release v0.1.0",
+    "priority": "P0",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 5,
+    "depends_on": [
+      "FDE-028"
+    ],
+    "business_goal": "Hand off a coherent demonstration release.",
+    "deliverable": "README quickstart, architecture, demo, release record and tag.",
+    "acceptance": "Fresh clone verified; acceptance test evidence and limitations documented; simulated release signoff.",
+    "interview_drill": "Explain architecture in 90 seconds."
+  },
+  {
+    "id": "FDE-030",
+    "sprint": "S06",
+    "title": "Mid-level FDE interview assessment",
+    "priority": "P1",
+    "status": "backlog",
+    "owner": "learner",
+    "estimate_hours": 4,
+    "depends_on": [
+      "FDE-029"
+    ],
+    "business_goal": "Demonstrate project ownership and independently solve problems.",
+    "deliverable": "Live coding, SQL, AI system design, QA/debug and client prompts with scorecard.",
+    "acceptance": "Document real answers, gaps and improvement plan; differentiate training from professional employment.",
+    "interview_drill": "Full mock panel and honest resume project summary."
+  }
+]
