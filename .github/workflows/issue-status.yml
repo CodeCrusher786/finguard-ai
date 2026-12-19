@@ -1,0 +1,28 @@
+name: Live ticket status
+on:
+  issues:
+    types: [opened, closed, reopened, labeled, unlabeled, assigned, unassigned]
+  workflow_dispatch:
+concurrency:
+  group: ticket-status-${{ github.repository }}
+  cancel-in-progress: true
+permissions:
+  issues: read
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report current GitHub Issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          echo '# FinGuard AI — live issue status' >> "$GITHUB_STEP_SUMMARY"
+          echo '| Status | Count |' >> "$GITHUB_STEP_SUMMARY"
+          echo '|---|---:|' >> "$GITHUB_STEP_SUMMARY"
+          for s in backlog ready in-progress review blocked done; do
+            count=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --label "status:$s" --limit 500 --json number --jq 'length')
+            echo "| $s | $count |" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+          echo "Open the repository's Issues tab for the current ticket list and evidence." >> "$GITHUB_STEP_SUMMARY"
