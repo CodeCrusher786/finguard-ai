@@ -2,6 +2,10 @@
 
 > GitHub Issues are the operational source of truth. The index below links stable engineering IDs to actual issue numbers; it intentionally does not copy mutable status values.
 
+## Enterprise competency extension
+
+[21 advanced assignments and live issue links](EXTENSION_TRACKER.md) · [10-role skill coverage](../docs/training/enterprise-role-coverage.md). Start with the original baseline, then progress through extension prerequisites. The foundation and extension scopes remain separately versioned.
+
 ## Live status views
 
 - [Ready](https://github.com/CodeCrusher786/finguard-ai/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22status%3Aready%22) — approved to start
