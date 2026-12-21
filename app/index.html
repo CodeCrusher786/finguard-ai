@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FinGuard · Settlement review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#162e38;font:15px/1.5 system-ui}header{background:#102d36;color:white}header div,main{max-width:1160px;margin:auto;padding:22px}header div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{font-size:20px;letter-spacing:-.6px}header span{color:#aee4d4}h1{letter-spacing:-1.4px;margin:12px 0}h2{font-size:18px;margin:0 0 14px}small,label{color:#516875}button,input,select{font:inherit;max-width:100%;padding:9px 12px;border-radius:7px;background:white;border:1px solid #cedade;color:inherit}button,select,summary{cursor:pointer}button:hover{border-color:#087961}button.primary{color:white;background:#076655;border-color:#076655}button:disabled{opacity:.5}section,details{border:1px solid #dce4e6;background:white;border-radius:12px;padding:20px;min-width:0}details{margin:12px 0}label{display:block;margin:12px 0}label input{display:block;margin:6px 0}.layout,#metrics{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}#metrics{grid-template-columns:repeat(4,1fr);margin:18px 0}strong{display:block;font-size:27px;font-weight:600}.case{width:100%;text-align:left;margin:5px 0;padding:14px}.active,.guide{background:#e3f4ee;border-color:#328d79}.guide{padding:15px;border-radius:8px;margin:12px 0}.case b{font-size:17px}.pill{font-size:12px;color:#88460a;background:#fff0d9;padding:3px 9px;border-radius:15px}hr{border:0;border-top:1px solid #dce4e6;margin:18px 0}#error{color:#93221a}p{overflow-wrap:anywhere}#pages{margin-top:12px} @media(max-width:720px){.layout{grid-template-columns:1fr}#metrics{grid-template-columns:1fr 1fr;gap:8px}section,main{padding:14px}h1{font-size:25px}}
+</style></head><body>
+<header><div><b>FinGuard AI</b><span>● &nbsp; Synthetic data lab</span></div></header>
+<main><div class="row"><h1>Settlement review</h1><select id="runs" aria-label="Run history"></select></div>
+<details id="importer"><summary>Import synthetic CSV files</summary>
+<label>Orders<input type="file" id="orders" accept=".csv"></label><label>Settlements<input type="file" id="settlements" accept=".csv"></label><button id="load" class="primary">Reconcile files</button> <button id="sample">Use sample</button></details>
+<div role="alert" id="error"></div><div id="metrics"></div>
+<div class="layout"><section><div class="row"><h2>Exceptions</h2><select id="filter" aria-label="Category"></select></div><div id="queue"></div><div class="row" id="pages"><button id="prev">Previous</button><small id="range"></small><button id="next">Next</button></div></section>
+<section id="casebox"></section></div></main>
+<script>
+const el=id=>document.getElementById(id), label=s=>s.replaceAll('_',' ').toLowerCase()
+let rid,offset=0,selected,epoch=0
+const money=v=>v==null?'—':(v<0?'−':v>0?'+':'')+'£'+Math.floor(Math.abs(v)/100)+'.'+String(Math.abs(v)%100).padStart(2,'0')
+async function api(path,body,token){
+ const headers={'Content-Type':'application/json'}
+ if(token)headers.Authorization='Bearer '+token
+ const r=await fetch(path,{method:body===undefined?'GET':'POST',headers,body:JSON.stringify(body)})
+ const data=await r.json()
+ if(!r.ok)throw Error(data.detail)
+ return data
+}
+function act(fn){return async()=>{el('error').textContent='';try{await fn()}catch(e){el('error').textContent=e.message}}}
+async function start(body){
+ const run=await api('/runs',body||null),list=await api('/runs')
+ el('runs').replaceChildren(...list.map(r=>new Option('Run '+r.run_id.slice(0,10),r.run_id)))
+ el('runs').value=run.run_id;el('importer').open=false;await change()
+}
+async function change(){
+ rid=el('runs').value;offset=0;selected=null
+ const run=await api('/runs/'+rid), c=run.counts
+ el('metrics').innerHTML=[['Records',run.total],['Matched',c.MATCH||0],['Exceptions',run.total-(c.MATCH||0)],['Quarantined',c.DUPLICATE_SETTLEMENT||0]].map(([k,v])=>'<section><small>'+k+'</small><strong>'+v+'</strong></section>').join('')
+ el('filter').replaceChildren(new Option('All categories',''),...Object.keys(c).filter(k=>k!=='MATCH').map(k=>new Option(label(k),k)))
+ await refresh()
+}
+async function refresh(){
+ const seq=++epoch, data=await api('/runs/'+rid+'/exceptions?limit=8&offset='+offset+'&category='+el('filter').value)
+ if(seq!==epoch)return
+ const rows=data.items, pick=rows.find(r=>r.exception_id===selected)||rows[0]
+ el('prev').disabled=!offset;el('next').disabled=offset+8>=data.total
+ el('range').textContent=data.total?(offset+1)+'–'+(offset+rows.length)+' of '+data.total:'0 cases'
+ el('queue').replaceChildren(...rows.map(r=>{
+ const b=document.createElement('button');b.className='case'+(r===pick?' active':'')
+ b.innerHTML='<div class="row"><b>'+r.invoice_id+'</b><span>'+money(r.delta_minor)+'</span></div><div class="row">'+label(r.category)+'<span class="pill">'+r.status+'</span></div>'
+ b.onclick=act(async()=>{selected=r.exception_id;await refresh()});return b}))
+ const box=el('casebox');box.textContent='No exceptions in this run.'
+ if(!pick)return
+ const path='/exceptions/'+pick.exception_id, events=await api(path+'/audit')
+ if(seq!==epoch)return
+ const last=events.filter(e=>e.actor==='system').at(-1)?.detail
+ box.innerHTML='<div class="row"><h2>Invoice '+pick.invoice_id+'</h2><span class="pill">'+pick.status+'</span></div><p>Expected · '+money(pick.order?.expected_amount_minor).replace('+','')+' &nbsp; '+(pick.order?.invoice_date||'')+'</p>'+
+ (pick.settlements.map(s=>'<p>'+s.settlement_id+' · '+money(s.settled_amount_minor).replace('+','')+' &nbsp; <small>'+s.settled_at+'</small></p>').join('')||'No settlement found')+
+ '<hr><button id="draft" class="primary">Investigate</button><div id="guide"></div><hr>'+
+ (pick.status==='open'?'<label>Analyst token<input type="password" autocomplete="off" id="token"></label><button id="reviewed">Mark reviewed</button> <button id="escalated">Escalate</button>':'')+'<hr><h2>Audit history</h2>'
+ if(last){
+ const g=el('guide');g.className='guide'
+ g.textContent=last.verdict==='draft'?'Draft · '+last.provider+' · '+last.policy+' '+last.next_step:'Abstained · No verified policy response. Retry or escalate.'
+ }
+ for(const e of events.reverse()){const p=document.createElement('p');p.textContent=e.created+' UTC · '+e.actor+' · '+e.action;box.append(p)}
+ el('draft').onclick=act(async()=>{const b=el('draft');b.disabled=true;try{await api(path+'/investigate',{});await refresh()}finally{b.disabled=false}})
+ for(const decision of ['reviewed','escalated'])if(el(decision))el(decision).onclick=act(async()=>{await api(path+'/review',{decision},el('token').value);await refresh()})
+}
+el('runs').onchange=act(change)
+el('filter').onchange=act(()=>{offset=0;return refresh()})
+el('next').onclick=act(()=>{offset+=8;return refresh()})
+el('prev').onclick=act(()=>{offset-=8;return refresh()})
+el('sample').onclick=act(()=>start())
+el('load').onclick=act(async()=>{
+ const body={}
+ for(const k of ['orders','settlements']){const file=el(k).files[0];if(!file||file.size>1000000)throw Error('Select both files, up to 1 MB each.');body[k]=await file.text()}
+ await start(body)
+})
+act(()=>start())()
+</script></body></html>

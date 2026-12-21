@@ -21,20 +21,27 @@
 | [Sample data and policies](data/README.md) | Reproducible reconciliation inputs |
 | [Training references](docs/training/original-playbook.md) | Earlier 30-day plan; this repository supersedes its ticket numbering |
 
-## Current sprint: S01 — establish the engineering foundation
-Your first assigned ticket is [**FDE-001**](https://github.com/CodeCrusher786/finguard-ai/issues/1). Read the kickoff and requirements, ask clarifying questions, then open a feature branch and implement the health-check endpoint with tests.
+## Run the local pilot
 
-No application implementation is supplied yet. Your coding is the work being assessed. The baseline contains starter directories, requirements and controls; it is NOT a released application.
+Use Python 3.12 from the repository root. In a virtual environment run the following.
 
-## Tracking
-The initial 30 tickets and 21 enterprise extension assignments are now on GitHub. The extension is additional scope, not evidence of implementation. GitHub Issues and PRs are the live operational source of truth: use status labels, link the ticket in every pull request, record decisions and attach test evidence. The JSON is the original scope baseline, not a second editable status board.
-
-GitHub Actions includes repository validation and a read-only issue status report. The initial repository validation workflow passed. Application testing is not yet implemented; passing the baseline alone is not release readiness.
-
-## Quick local check
 ```sh
-python scripts/validate_project.py
+python -m pip install -r requirements.txt
+python -m app.main
 ```
 
-## Start work
-After cloning, create a virtual environment and install dependencies from `requirements.txt`. Start implementation on a branch, not on main. Never commit `.env`, keys, authentication tokens, real customer information or raw proprietary data.
+Open http://127.0.0.1:8000 and keep the terminal private. The sample loads on first visit. For local interactive use the server prints a randomly generated session token unless you set FG_REVIEW_TOKEN. Keep that value out of logs shared with others. Do not expose this synthetic lab to a network. Anyone with access can read all records and import synthetic files. Only decisions require a token.
+
+Select invoice A4, check S3 and S4, click Investigate, verify POL-003, then paste the token and select Escalate. Reload to check the audit history. Re-importing identical inputs reopens the same run. Use the two exact CSV headers in data/fixtures. A new FG_DB path starts a separate lab.
+
+[Implementation, verification and remaining work](docs/pilot.md) · [Original tickets](project/LIVE_TRACKER.md) · [Advanced scope](project/EXTENSION_TRACKER.md)
+
+## Checks
+
+```sh
+python -m unittest discover -s tests
+python scripts/smoke.py
+python -m app.evaluate > results.json
+```
+
+The original engineering and extension trackers describe intended work. This candidate implements the local pilot. Human acceptance and production sign-off remain outstanding.
