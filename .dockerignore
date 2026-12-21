@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!app/
+!app/*.py
+!app/index.html
+!data/
+!data/fixtures/
+!data/policies/
+**/__pycache__

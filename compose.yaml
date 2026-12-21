@@ -1,0 +1,14 @@
+services:
+  pilot:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      FG_REVIEW_TOKEN: ${FG_REVIEW_TOKEN:?Set a private local reviewer token}
+    volumes: ["ledger:/state"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+volumes:
+  ledger:
